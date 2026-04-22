@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Reservation {
+  id          Int      @id @default(autoincrement())
+  name        String
+  phone       String   @unique
+  type        String
+  queueNumber Int
+  createdAt   DateTime @default(now())
+}
+
+model Image {
+  id        Int     @id @default(autoincrement())
+  path      String
+  isActive  Boolean @default(true)
+  laptopId  Int?
+  laptop    Laptop? @relation(fields: [laptopId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Laptop {
+  id          Int     @id @default(autoincrement())
+  name        String
+  image       String
+  price       String
+  cpu         String
+  ram         String
+  storage     String
+  gpu         String
+  screen      String
+  description String  @default("")
+  isActive    Boolean @default(true)
+  sortOrder   Int     @default(0)
+  images      Image[]
+  createdAt   DateTime @default(now())
+}
+
+model Setting {
+  id           Int    @id @default(autoincrement())
+  title        String @default("Laptop Deal")
+  subtitle     String @default("Limited Time Offer")
+  description  String @default("High-performance laptop with amazing specs at an unbeatable price!")
+  contactPhone String @default("+20 123 456 7890")
+  whatsappLink String @default("https://wa.me/201234567890")
+  tiktokLink   String @default("https://www.tiktok.com/@baghdad.events")
+  instagramLink String @default("https://www.instagram.com/baghdad.events")
+  facebookLink String @default("https://www.facebook.com/baghdad.events")
+  updatedAt    DateTime @updatedAt
+}
